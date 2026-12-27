@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#0E1A3A">
 <title>Как установить Sol</title>
 <!-- 2.52, задача 345. Один файл на два места:
-     1) на нашем сайте, ustanovka.html — его открывает QR приглашения; доступ и адрес компьютера приходят в QR после «#»,
-        здесь их нет и быть не должно;
+     1) на нашем сайте, ustanovka.html — его открывает QR приглашения; доступ приходит в QR после «#», здесь его нет
+        и быть не должно;
      2) на странице загрузки, index.html рядом с version.json и файлом игры — здесь остаётся только «Скачать Sol»:
         раз страница открылась, Tailscale уже работает. Имя файла в ссылке меняет saved/tools/vylozhit.sh. -->
 <style>
@@ -120,8 +120,8 @@ footer a{display:inline-block;padding:10px;color:#F2C94C}
     if (access) $('access').href = t;
     hide('access', !access);
     hide('noaccess', access);
-    if (host) $('get').href = 'http://' + h + ':8000/'; // файл с https-страницы Chrome не отдаёт — ведём на страницу загрузки
-    hide('get', !host);
+    // «Скачать Sol» видна всегда [автор, 27.12.2026]: без QR — адрес нашего сервера, он открывается только через Tailscale.
+    $('get').href = 'http://' + (host ? h : '100.89.98.56') + ':8000/'; // файл с https-страницы Chrome не отдаёт — ведём на страницу загрузки
   }
   read();
   addEventListener('hashchange', read);
